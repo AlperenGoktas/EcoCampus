@@ -1,0 +1,82 @@
+# 🌿 EcoCampus: Sürdürülebilir Kampüs Pazaryeri
+
+EcoCampus, üniversite öğrencilerinin kullanmadıkları ders materyallerini ve eşyalarını 
+döngüsel ekonomiye kazandırabilecekleri, ihtiyaç sahiplerine 
+ücretsiz **bağış** yapabilecekleri **Fullstack** bir platformdur.
+
+---
+
+## 🏗️ Sistem Mimarisi (3-Layer Architecture)
+1.  **Backend:** Node.js & Express.js (MVC Pattern)
+2.  **Web Dashboard:** React.js (Yönetim Paneli)
+3.  **Mobil Uygulama:** React Native & Expo (Son Kullanıcı Arayüzü)
+
+---
+
+## 🛠️ Teknik Gereksinimler & Kurulum
+
+### 1. Veritabanı (PostgreSQL)
+Veritabanı şifreleri ve bağlantı bilgileri `backend/.env` dosyası üzerinden yönetilmektedir.
+- PostgreSQL üzerinde `ecocampus` isimli bir veritabanı oluşturun.
+- Gerekli tablolar (Users, Categories, Products) uygulama ilk çalıştığında veya 
+  sağlanan SQL scriptleri ile oluşturulmalıdır.
+
+---
+
+### 2. Backend Çalıştırma
+```bash
+cd backend
+npm install
+npm start
+API Adresi: http://localhost:3000
+
+---
+
+### 3. Web Panelini Çalıştırma
+cd web
+npm install
+npm run dev
+
+---
+
+### 4. Mobil Uygulamayı Çalıştırma
+cd mobile
+npm install
+npx expo start
+
+---
+
+### 🔒 Güvenlik ve İş Mantığı
+JWT (JSON Web Token): İlan ekleme ve silme gibi 
+kritik işlemler verifyToken middleware katmanı ile korunmaktadır.
+
+Bcrypt: Kullanıcı şifreleri veritabanında
+geri döndürülemez şekilde hashlenerek saklanır.
+
+Bağış Algoritması: Sistem, fiyatı 0 olarak girilen tüm ürünleri otomatik 
+olarak 🎁 BAĞIŞ etiketiyle maskeler ve mobil arayüzde özel bir tema ile gösterir.
+
+---
+
+### 📂 Klasör Yapısı (MVC)
+EcoCampus/
+├── backend/
+│   ├── config/          # Veritabanı bağlantısı
+│   ├── controllers/     # İş mantığı (Business Logic)
+│   ├── middleware/      # Auth (JWT) kontrolü
+│   ├── routes/          # API uç noktaları (Endpoints)
+│   └── models/          # SQL Sorguları
+├── web/                 # React Yönetim Paneli
+└── mobile/              # React Native Uygulaması
+
+---
+
+###📡 API Uç Noktaları
+
+Metot                       Endpoint                        Açıklama
+
+POST                    /api/auth/register          Yeni kullanıcı kaydı oluşturur.
+POST                    /api/auth/login             Giriş yapar ve JWT Token döner.
+GET                     /api/products               Tüm ilanları listeler.
+POST                    /api/products               Yeni ilan ekler (Token Gerekli).
+DELETE                  /api/products/:id           İlanı sistemden kaldırır.
